@@ -25,15 +25,25 @@ with st.sidebar:
     except Exception as e:  # base caída o sin ingerir
         st.error(f"No hay conexión con la base: {e}")
 
+if not CONFIG.gemini_api_key:
+    st.warning(
+        "Falta la API key de Gemini. Copie `.env.example` como `.env`, ponga su clave en "
+        "`GEMINI_API_KEY` y reinicie con `docker compose up -d`."
+    )
+
 pregunta = st.text_input("Pregunta", placeholder="¿Hasta cuándo puedo cancelar el semestre?")
 
 if st.button("Preguntar", type="primary") and pregunta.strip():
     with st.spinner("Buscando en el reglamento…"):
-        if solo_recuperacion:
-            fragmentos, respuesta = recuperar(pregunta, k), None
-        else:
-            respuesta = responder(pregunta, k)
-            fragmentos = respuesta.fragmentos
+        try:
+            if solo_recuperacion:
+                fragmentos, respuesta = recuperar(pregunta, k), None
+            else:
+                respuesta = responder(pregunta, k)
+                fragmentos = respuesta.fragmentos
+        except Exception as e:  # clave faltante, cuota agotada, Gemini saturado…
+            st.error(f"No se pudo responder: {e}")
+            st.stop()
 
     if respuesta:
         st.subheader("Respuesta")

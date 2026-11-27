@@ -34,8 +34,17 @@ def cmd_init_db(_args) -> None:
 
 
 def cmd_ingest(args) -> None:
+    from .db import contar_fragmentos, crear_esquema
     from .pipeline import ingerir
 
+    # --si-vacia: lo usa el contenedor al arrancar. Así `docker compose up` deja el
+    # sistema listo, y reiniciarlo no vuelve a ingerir (operación idempotente).
+    if args.si_vacia:
+        crear_esquema()
+        n = contar_fragmentos()
+        if n:
+            print(f"La base ya tiene {n} fragmentos; no se vuelve a ingerir.")
+            return
     ingerir(forzar_descarga=args.refrescar)
 
 
@@ -107,6 +116,7 @@ def main(argv: list[str] | None = None) -> None:
 
     p = sub.add_parser("ingest", help="descarga, fragmenta, vectoriza y guarda")
     p.add_argument("--refrescar", action="store_true", help="volver a descargar el HTML")
+    p.add_argument("--si-vacia", action="store_true", help="ingerir solo si la base está vacía")
     p.set_defaults(func=cmd_ingest)
 
     sub.add_parser("stats", help="estadísticas de fragmentación (no usa la API)").set_defaults(func=cmd_stats)

@@ -8,8 +8,8 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Datos generados (se regeneran con `python -m rag ingest`)
-data/cache_embeddings.json
+# data/cache_embeddings.json SÍ se sube: con ella la primera ingesta no llama a la
+# API (rápida, reproducible e independiente de la cuota gratuita).
 
 # Del reporte de evaluación se sube solo la versión legible (.md)
 eval/resultados/*.json

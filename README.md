@@ -64,34 +64,40 @@ La justificación completa de cada decisión está en el comentario del módulo 
 | Prompt | Solo usar el contexto, citar `[n]` + artículo, frase fija cuando no sabe, distinguir pregrado/posgrado, incluir excepciones | [rag/prompt.py](rag/prompt.py) |
 | Capa gratuita | Lotes, pausas, reintentos con espera exponencial y `retryDelay`, tiempo límite, caché de embeddings, modelo de respaldo | [rag/gemini.py](rag/gemini.py) |
 
-## Puesta en marcha
+## Puesta en marcha (un solo comando)
 
 Requisitos: [Docker Desktop](https://www.docker.com/products/docker-desktop/) y una API key gratuita de Gemini
 (<https://aistudio.google.com/apikey>).
 
-1. Configurar la clave:
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-   Editar `.env` y poner la clave en `GEMINI_API_KEY`.
+**Antes:** crear el archivo `.env` con la clave (es un secreto, por eso no viene en el repositorio):
 
-2. Levantar los contenedores:
-   ```powershell
-   docker compose up -d --build
-   ```
+```bash
+cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
+```
+y reemplazar `pegue_aqui_su_clave` por la clave en la línea `GEMINI_API_KEY=`.
 
-3. Ingerir el reglamento (fragmentar, vectorizar y guardar):
-   ```powershell
-   docker compose exec app python -m rag ingest
-   ```
+**Levantar todo el sistema:**
 
-4. Preguntar desde la web en <http://localhost:8501> o desde la terminal:
-   ```powershell
-   docker compose exec app python -m rag ask "¿Cuándo queda un estudiante en calidad de PRUEBA?"
-   ```
+```bash
+docker compose up --build
+```
 
-Para ejecutarlo sin el contenedor de la aplicación: `docker compose up -d db`,
-`pip install -r requirements.txt` y los mismos comandos sin el prefijo `docker compose exec app`.
+Ese comando:
+1. levanta PostgreSQL 17 con pgvector y crea la extensión, la tabla y el índice HNSW;
+2. **ingiere el reglamento automáticamente** (222 artículos → 256 fragmentos → embeddings → PostgreSQL). Usa la caché de
+   embeddings incluida (`data/cache_embeddings.json`), así que no consume cuota de la API y tarda segundos. Si la base ya
+   tiene datos no vuelve a ingerir;
+3. abre la interfaz web en **<http://localhost:8501>**.
+
+Para preguntar desde la terminal (en otra consola):
+```bash
+docker compose exec app python -m rag ask "¿Cuándo queda un estudiante en calidad de PRUEBA?"
+```
+
+Detener: `docker compose down` (añadir `-v` para borrar también la base de datos).
+
+Sin el contenedor de la aplicación: `docker compose up -d db`, `pip install -r requirements.txt` y los mismos
+comandos con `python -m rag ...` (primero `python -m rag ingest`).
 
 ## Comandos
 
