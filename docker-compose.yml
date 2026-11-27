@@ -23,9 +23,9 @@ services:
   app:
     build: .
     container_name: rag_app
-    # La API key entra en tiempo de ejecución desde .env (nunca se copia a la imagen).
-    # Es opcional para ARRANCAR: sin ella el sistema levanta e ingiere con la caché
-    # incluida, y la web indica que falta la clave para generar respuestas.
+    # La API key entra en tiempo de ejecución desde .env (no se copia a la imagen).
+    # El repositorio incluye .env con la clave del grupo; si se borra, el sistema igual
+    # arranca e ingiere con la caché incluida, y la web indica que falta la clave.
     env_file:
       - path: .env
         required: false

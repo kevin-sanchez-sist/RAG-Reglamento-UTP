@@ -66,19 +66,12 @@ La justificación completa de cada decisión está en el comentario del módulo 
 
 ## Puesta en marcha (un solo comando)
 
-Requisitos: [Docker Desktop](https://www.docker.com/products/docker-desktop/) y una API key gratuita de Gemini
-(<https://aistudio.google.com/apikey>).
-
-**Antes:** crear el archivo `.env` con la clave (es un secreto, por eso no viene en el repositorio):
+Único requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto.
+El repositorio ya incluye el archivo `.env` con una API key de Gemini del grupo, así que no hay nada que configurar.
 
 ```bash
-cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
-```
-y reemplazar `pegue_aqui_su_clave` por la clave en la línea `GEMINI_API_KEY=`.
-
-**Levantar todo el sistema:**
-
-```bash
+git clone https://github.com/kevin-sanchez-sist/RAG-Reglamento-UTP.git
+cd RAG-Reglamento-UTP
 docker compose up --build
 ```
 
@@ -95,6 +88,11 @@ docker compose exec app python -m rag ask "¿Cuándo queda un estudiante en cali
 ```
 
 Detener: `docker compose down` (añadir `-v` para borrar también la base de datos).
+
+> **Sobre la API key incluida:** es de la capa gratuita, que tiene un límite diario de solicitudes compartido entre todos
+> los que usen el repositorio. Si aparece un error de cuota (429), el sistema intenta con el modelo de respaldo; si
+> ambos están agotados, basta con poner otra clave gratuita (<https://aistudio.google.com/apikey>) en la línea
+> `GEMINI_API_KEY=` del archivo `.env` y ejecutar `docker compose up -d`. La clave se revocará después de la evaluación.
 
 Sin el contenedor de la aplicación: `docker compose up -d db`, `pip install -r requirements.txt` y los mismos
 comandos con `python -m rag ...` (primero `python -m rag ingest`).
