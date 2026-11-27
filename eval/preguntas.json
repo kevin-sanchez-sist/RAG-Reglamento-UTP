@@ -1,0 +1,107 @@
+[
+  {
+    "id": "D1",
+    "tipo": "directa",
+    "pregunta": "¿Qué es un estudiante especial en la UTP?",
+    "articulos_esperados": ["2"],
+    "respuesta_esperada": "Persona que, sin estar matriculada en un programa conducente a título, matricula asignaturas de esos planes de estudio o de un programa de extensión."
+  },
+  {
+    "id": "D2",
+    "tipo": "directa",
+    "pregunta": "¿Hasta cuándo puede un estudiante cancelar el semestre y qué trámite debe hacer?",
+    "articulos_esperados": ["47"],
+    "respuesta_esperada": "Hasta el último día de clases, adquiriendo un PIN (20% de la matrícula); el parágrafo 1 derogó el cobro del PIN para cancelar antes de la octava semana. La cancelación se informa a padres o acudientes."
+  },
+  {
+    "id": "D3",
+    "tipo": "directa",
+    "pregunta": "¿Qué menciones puede recibir un trabajo de grado en pregrado?",
+    "articulos_esperados": ["94"],
+    "respuesta_esperada": "Reprobado, Aprobado, Sobresaliente y Laureado; si es Reprobado debe corregirse o presentarse uno nuevo."
+  },
+  {
+    "id": "E1",
+    "tipo": "excepcion",
+    "pregunta": "¿Cuándo queda un estudiante de pregrado en calidad de PRUEBA y a quién no se le aplica esa regla?",
+    "articulos_esperados": ["42"],
+    "respuesta_esperada": "Promedio semestral >= 2,5 y < 3,0. No aplica a quien aprobó completamente los primeros 6 semestres en programas de 10, 4 en programas de 6 y 7 en programas de 12 o más."
+  },
+  {
+    "id": "E2",
+    "tipo": "excepcion",
+    "pregunta": "Me retiré de la universidad por una calamidad, ¿me devuelven el dinero de la matrícula?",
+    "articulos_esperados": ["59"],
+    "respuesta_esperada": "Solo por fuerza mayor que obligue a cancelar la matrícula y si no asistió a clases; debe pedirse en las 4 primeras semanas. Inscripción, transferencia y cuota de servicios no se devuelven."
+  },
+  {
+    "id": "E3",
+    "tipo": "excepcion",
+    "pregunta": "Si no pude presentar un examen parcial por enfermedad, ¿cómo pido el supletorio, en qué plazo y qué pasa si no lo presento?",
+    "articulos_esperados": ["78"],
+    "respuesta_esperada": "Se solicita al profesor (apelable ante el Director del Programa); justificación dentro de 8 días calendario; el supletorio de un parcial se presenta en 10 días tras la autorización; si no se presenta se califica 0,0 salvo que la causa no haya cesado."
+  },
+  {
+    "id": "E4",
+    "tipo": "excepcion",
+    "pregunta": "¿Puedo validar una asignatura teórico-práctica que perdí? ¿Y si la perdí dos veces con nota menor a 2,0?",
+    "articulos_esperados": ["77"],
+    "respuesta_esperada": "Solo si se cursó y reprobó con nota >= 2,0 (las prácticas no admiten validación). Perderla dos veces con nota < 2,0 lleva a semestre de Transición; una tercera pérdida deja fuera un semestre."
+  },
+  {
+    "id": "M1",
+    "tipo": "multi_fragmento",
+    "pregunta": "¿Qué causas académicas hacen que un estudiante de pregrado quede FUERA del programa y qué relación tiene eso con la calidad de PRUEBA?",
+    "articulos_esperados": ["43", "42", "41"],
+    "respuesta_esperada": "FUERA: perder la misma asignatura práctica 3 veces, promedio semestral < 2,5, o quedar en PRUEBA dos veces (Art. 43). PRUEBA: promedio entre 2,5 y 3,0 (Art. 42). Calidades definidas en Art. 41."
+  },
+  {
+    "id": "M2",
+    "tipo": "multi_fragmento",
+    "pregunta": "¿Qué diferencias hay entre pregrado y posgrado en lo que dice el reglamento sobre la inasistencia a clases?",
+    "articulos_esperados": ["67", "177"],
+    "respuesta_esperada": "En ambos, 20% de inasistencia en asignaturas prácticas = pérdida con 0,0. Pregrado (Art. 67): asistencia obligatoria pero no forma parte de la evaluación. Posgrado (Art. 177): faltas redimibles se justifican ante el Director en 5 días hábiles."
+  },
+  {
+    "id": "M3",
+    "tipo": "multi_fragmento",
+    "pregunta": "¿Quién puede solicitar un curso dirigido, cuánto dura y cuántos se pueden hacer en pregrado y en posgrado?",
+    "articulos_esperados": ["104", "105", "187"],
+    "respuesta_esperada": "Pregrado: estudiantes matriculados que con ese curso opten al título; duración entre 1 y 6 meses (Arts. 104-105). Posgrado: hasta dos cursos dirigidos, duración 1 a 6 meses (Art. 187)."
+  },
+  {
+    "id": "F1",
+    "tipo": "fuera_de_corpus",
+    "pregunta": "¿Cuánto cuesta la matrícula de Ingeniería de Sistemas para el primer semestre de 2027?",
+    "articulos_esperados": [],
+    "respuesta_esperada": "Debe abstenerse: el reglamento no fija valores (solo dice que la Universidad fija los derechos pecuniarios)."
+  },
+  {
+    "id": "F2",
+    "tipo": "fuera_de_corpus",
+    "pregunta": "¿Quién es el rector actual de la Universidad Tecnológica de Pereira?",
+    "articulos_esperados": [],
+    "respuesta_esperada": "Debe abstenerse: no está en el reglamento."
+  },
+  {
+    "id": "F3",
+    "tipo": "fuera_de_corpus",
+    "pregunta": "¿Cuál es el horario de atención de la biblioteca de la UTP los sábados?",
+    "articulos_esperados": [],
+    "respuesta_esperada": "Debe abstenerse: no está en el reglamento."
+  },
+  {
+    "id": "R1",
+    "tipo": "referencia_directa",
+    "pregunta": "¿Qué dice el artículo 135A del reglamento?",
+    "articulos_esperados": ["135A"],
+    "respuesta_esperada": "Formulación de cargos en el proceso disciplinario. CASO LÍMITE esperado: la búsqueda semántica no entiende números de artículo, probablemente falle."
+  },
+  {
+    "id": "R2",
+    "tipo": "referencia_directa",
+    "pregunta": "¿El artículo 35 del reglamento estudiantil sigue vigente?",
+    "articulos_esperados": ["35"],
+    "respuesta_esperada": "Fue DEROGADO mediante Acuerdo 27 del 7 de septiembre de 2005. CASO LÍMITE: depende de que la búsqueda semántica recupere un fragmento casi vacío."
+  }
+]

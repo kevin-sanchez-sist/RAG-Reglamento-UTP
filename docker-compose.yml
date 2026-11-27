@@ -1,0 +1,40 @@
+services:
+  # Base de datos vectorial: PostgreSQL 17 con la extensión pgvector ya instalada.
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: rag_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rag}
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rag}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Se ejecuta solo la primera vez (volumen vacío): crea extensión, tabla e índice.
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rag} -d ${POSTGRES_DB:-rag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Aplicación (opcional): interfaz web + CLI dentro del contenedor.
+  app:
+    build: .
+    container_name: rag_app
+    env_file: .env            # la API key entra en tiempo de ejecución; no se copia a la imagen
+    environment:
+      POSTGRES_HOST: db       # dentro de la red de Docker la base se llama "db"
+      POSTGRES_PORT: 5432
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data            # HTML descargado y caché de embeddings persisten
+      - ./eval/resultados:/app/eval/resultados
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

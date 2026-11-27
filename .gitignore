@@ -1,0 +1,20 @@
+# Secretos: la API key nunca se sube
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Datos generados (se regeneran con `python -m rag ingest`)
+data/cache_embeddings.json
+
+# Del reporte de evaluación se sube solo la versión legible (.md)
+eval/resultados/*.json
+
+# Editor / herramientas locales
+.vscode/
+.idea/
+.claude/

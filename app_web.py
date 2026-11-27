@@ -1,0 +1,55 @@
+"""Interfaz web mínima (Streamlit) para la demostración en vivo.
+
+    streamlit run app_web.py      ->  http://localhost:8501
+
+Muestra la respuesta citada y, debajo, los fragmentos recuperados con su
+similitud, para poder analizar en vivo por qué el sistema acierta o falla.
+"""
+import streamlit as st
+
+from rag.config import CONFIG
+from rag.db import contar_fragmentos
+from rag.pipeline import recuperar, responder
+
+st.set_page_config(page_title="RAG · Reglamento Estudiantil UTP", page_icon="📘", layout="wide")
+st.title("📘 Reglamento Estudiantil UTP — preguntas con citas")
+st.caption(f"Fuente: {CONFIG.url_fuente} · Embeddings: {CONFIG.modelo_embeddings} · Generación: {CONFIG.modelo_generativo}")
+
+with st.sidebar:
+    st.header("Parámetros")
+    k = st.slider("k (fragmentos a recuperar)", 1, 15, CONFIG.top_k)
+    solo_recuperacion = st.toggle("Solo recuperación (no llama al modelo generativo)")
+    mostrar_prompt = st.toggle("Mostrar el prompt enviado")
+    try:
+        st.metric("Fragmentos en la base", contar_fragmentos())
+    except Exception as e:  # base caída o sin ingerir
+        st.error(f"No hay conexión con la base: {e}")
+
+pregunta = st.text_input("Pregunta", placeholder="¿Hasta cuándo puedo cancelar el semestre?")
+
+if st.button("Preguntar", type="primary") and pregunta.strip():
+    with st.spinner("Buscando en el reglamento…"):
+        if solo_recuperacion:
+            fragmentos, respuesta = recuperar(pregunta, k), None
+        else:
+            respuesta = responder(pregunta, k)
+            fragmentos = respuesta.fragmentos
+
+    if respuesta:
+        st.subheader("Respuesta")
+        st.caption(f"Generada por `{respuesta.modelo}`")
+        st.markdown(respuesta.texto)
+        if mostrar_prompt:
+            with st.expander("Prompt enviado a Gemini"):
+                st.code(respuesta.prompt, language="text")
+
+    st.subheader("Fragmentos recuperados")
+    citados = set(respuesta.citados) if respuesta else set()
+    for i, f in enumerate(fragmentos, start=1):
+        marca = "✅ citado · " if i in citados else ""
+        with st.expander(f"[{i}] {marca}{f.cita} · similitud {f.similitud:.3f} · {f.poblacion}"):
+            st.caption(f"{f.titulo} › {f.capitulo}")
+            st.write(f.contenido)
+            if f.notas_vigencia:
+                st.info(f"Nota de vigencia: {f.notas_vigencia}")
+            st.markdown(f"[Ver artículo en el sitio de la UTP]({f.url})")
