@@ -51,8 +51,17 @@ if st.button("Preguntar", type="primary") and pregunta.strip():
             else:
                 respuesta = responder(pregunta, k)
                 fragmentos = respuesta.fragmentos
-        except Exception as e:  # clave faltante, cuota agotada, Gemini saturado…
-            st.error(f"No se pudo responder: {e}")
+        except Exception as e:  # clave faltante o inválida, cuota agotada, Gemini saturado…
+            if isinstance(e, gemini.errors.APIError):
+                ayuda = {
+                    400: "La API key no es válida. Revise la clave de la barra lateral.",
+                    403: "La API key no tiene permiso o fue desactivada. Cree otra en Google AI Studio.",
+                    429: "Se agotó la cuota gratuita. Espere unos minutos o use otra clave.",
+                    503: "Gemini está saturado en este momento. Intente de nuevo en unos segundos.",
+                }.get(e.code, "")
+                st.error(f"Gemini respondió HTTP {e.code}: {e.message}\n\n{ayuda}")
+            else:
+                st.error(f"No se pudo responder: {e}")
             st.stop()
 
     if respuesta:
