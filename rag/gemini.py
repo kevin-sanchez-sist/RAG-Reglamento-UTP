@@ -48,19 +48,37 @@ def _errores_de_red() -> tuple[type[Exception], ...]:
 _ERRORES_DE_RED = _errores_de_red()
 
 _cliente: genai.Client | None = None
+# Clave fijada en tiempo de ejecución (p. ej. escrita en la interfaz web). Si no hay,
+# se usa GEMINI_API_KEY del entorno / .env. La clave nunca se guarda en disco.
+_clave: str | None = None
+
+
+def establecer_clave(clave: str) -> None:
+    """Usa `clave` en las siguientes llamadas (recrea el cliente si cambió)."""
+    global _clave, _cliente
+    clave = clave.strip()
+    if clave and clave != _clave:
+        _clave, _cliente = clave, None
+
+
+def clave_actual() -> str:
+    return _clave or CONFIG.gemini_api_key
 
 
 def cliente() -> genai.Client:
     global _cliente
     if _cliente is None:
-        if not CONFIG.gemini_api_key:
-            raise RuntimeError("Falta GEMINI_API_KEY. Cópiela en el archivo .env (ver .env.example).")
+        if not clave_actual():
+            raise RuntimeError(
+                "Falta la API key de Gemini. Escríbala en la barra lateral de la web o en "
+                "GEMINI_API_KEY del archivo .env (clave gratuita en https://aistudio.google.com/apikey)."
+            )
         # - timeout: sin él, si la API no responde, el programa espera indefinidamente
         #   (nos pasó en una prueba real).
         # - attempts=1: se desactivan los reintentos internos del SDK para que la única
         #   lógica de reintento sea la nuestra (con_reintentos), visible y explicable.
         _cliente = genai.Client(
-            api_key=CONFIG.gemini_api_key,
+            api_key=clave_actual(),
             http_options=types.HttpOptions(
                 timeout=int(CONFIG.timeout_segundos * 1000),
                 retry_options=types.HttpRetryOptions(attempts=1),

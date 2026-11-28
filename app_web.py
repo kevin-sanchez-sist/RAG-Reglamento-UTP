@@ -7,6 +7,7 @@ similitud, para poder analizar en vivo por qué el sistema acierta o falla.
 """
 import streamlit as st
 
+from rag import gemini
 from rag.config import CONFIG
 from rag.db import contar_fragmentos
 from rag.pipeline import recuperar, responder
@@ -16,6 +17,18 @@ st.title("📘 Reglamento Estudiantil UTP — preguntas con citas")
 st.caption(f"Fuente: {CONFIG.url_fuente} · Embeddings: {CONFIG.modelo_embeddings} · Generación: {CONFIG.modelo_generativo}")
 
 with st.sidebar:
+    st.header("API key de Gemini")
+    # La clave se escribe aquí para no tener que editar archivos. Solo vive en la
+    # memoria del servidor local mientras corre; no se guarda en disco.
+    clave = st.text_input("Clave", type="password", help="Gratuita en https://aistudio.google.com/apikey")
+    if clave:
+        gemini.establecer_clave(clave)
+        st.success("Clave configurada")
+    elif CONFIG.gemini_api_key:
+        st.success("Usando la clave del archivo .env")
+    else:
+        st.info("Pegue una clave gratuita de [Google AI Studio](https://aistudio.google.com/apikey) para preguntar.")
+
     st.header("Parámetros")
     k = st.slider("k (fragmentos a recuperar)", 1, 15, CONFIG.top_k)
     solo_recuperacion = st.toggle("Solo recuperación (no llama al modelo generativo)")
@@ -25,11 +38,8 @@ with st.sidebar:
     except Exception as e:  # base caída o sin ingerir
         st.error(f"No hay conexión con la base: {e}")
 
-if not CONFIG.gemini_api_key:
-    st.warning(
-        "Falta la API key de Gemini. Copie `.env.example` como `.env`, ponga su clave en "
-        "`GEMINI_API_KEY` y reinicie con `docker compose up -d`."
-    )
+if not gemini.clave_actual():
+    st.warning("Para preguntar, escriba su API key de Gemini en la barra lateral (es gratuita).")
 
 pregunta = st.text_input("Pregunta", placeholder="¿Hasta cuándo puedo cancelar el semestre?")
 

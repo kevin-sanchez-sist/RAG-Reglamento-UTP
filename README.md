@@ -66,8 +66,9 @@ La justificación completa de cada decisión está en el comentario del módulo 
 
 ## Puesta en marcha (un solo comando)
 
-Único requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto.
-El repositorio ya incluye el archivo `.env` con una API key de Gemini del grupo, así que no hay nada que configurar.
+Requisitos: [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto y una API key **gratuita** de
+Gemini (<https://aistudio.google.com/apikey>, se crea en un minuto con una cuenta de Google). No hay que configurar
+ningún archivo.
 
 ```bash
 git clone https://github.com/kevin-sanchez-sist/RAG-Reglamento-UTP.git
@@ -82,17 +83,20 @@ Ese comando:
    tiene datos no vuelve a ingerir;
 3. abre la interfaz web en **<http://localhost:8501>**.
 
-Para preguntar desde la terminal (en otra consola):
+En la web, pegue la API key en la **barra lateral** y pregunte. La clave solo vive en la memoria del servidor local
+mientras corre; no se guarda en disco ni se sube a ningún lado.
+
+**Para usar la línea de comandos** (opcional), la clave va en un archivo `.env`:
 ```bash
+cp .env.example .env        # PowerShell: Copy-Item .env.example .env   (y poner la clave en GEMINI_API_KEY=)
+docker compose up -d        # recarga la configuración
 docker compose exec app python -m rag ask "¿Cuándo queda un estudiante en calidad de PRUEBA?"
 ```
 
 Detener: `docker compose down` (añadir `-v` para borrar también la base de datos).
 
-> **Sobre la API key incluida:** es de la capa gratuita, que tiene un límite diario de solicitudes compartido entre todos
-> los que usen el repositorio. Si aparece un error de cuota (429), el sistema intenta con el modelo de respaldo; si
-> ambos están agotados, basta con poner otra clave gratuita (<https://aistudio.google.com/apikey>) en la línea
-> `GEMINI_API_KEY=` del archivo `.env` y ejecutar `docker compose up -d`. La clave se revocará después de la evaluación.
+> **Límites de la capa gratuita:** si aparece un error de cuota (429) o de saturación (503), el sistema reintenta y, si
+> persiste, usa el modelo de respaldo. Si ambos están agotados, hay que esperar a que se renueve la cuota diaria o usar otra clave.
 
 Sin el contenedor de la aplicación: `docker compose up -d db`, `pip install -r requirements.txt` y los mismos
 comandos con `python -m rag ...` (primero `python -m rag ingest`).

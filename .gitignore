@@ -1,6 +1,6 @@
-# .env SÍ se sube a propósito: incluye la API key del grupo para que el docente
-# ejecute el sistema con un solo comando, sin configurar nada. La clave se revoca
-# en Google AI Studio después de la evaluación.
+# Secretos: la API key nunca se sube (Google revoca las claves publicadas).
+# Se escribe en la interfaz web o en un .env local (ver .env.example).
+.env
 
 # Python
 __pycache__/

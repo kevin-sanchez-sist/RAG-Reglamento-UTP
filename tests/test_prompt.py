@@ -107,6 +107,14 @@ def test_no_usa_respaldo_ante_error_del_cliente(monkeypatch):
     assert falsos.usados == ["principal"]
 
 
+def test_clave_escrita_en_la_web_tiene_prioridad(monkeypatch):
+    monkeypatch.setattr(gemini, "_clave", None)
+    monkeypatch.setattr(gemini, "_cliente", object())
+    gemini.establecer_clave("  clave-de-la-web  ")
+    assert gemini.clave_actual() == "clave-de-la-web"
+    assert gemini._cliente is None  # el cliente se recrea con la clave nueva
+
+
 def test_no_reintenta_errores_del_cliente(monkeypatch):
     monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
 
